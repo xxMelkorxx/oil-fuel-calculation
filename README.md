@@ -14,7 +14,8 @@
 
 ## Установка APK
 Готовый подписанный релизный APK для Android (`arm64`):
-- [`assets/kalibrovka-v1.0.0-arm64.apk`](assets/kalibrovka-v1.0.0-arm64.apk)
+- **Из раздела Releases:** [Последний релиз (v1.0.0)](https://github.com/xxMelkorxx/oil-fuel-calculation/releases/latest)
+- **Прямая загрузка в один клик:** [`kalibrovka-v1.0.0-arm64.apk`](https://github.com/xxMelkorxx/oil-fuel-calculation/raw/main/assets/kalibrovka-v1.0.0-arm64.apk)
 
 ## Разработка и тесты
 ```bash
