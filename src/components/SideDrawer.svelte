@@ -38,7 +38,7 @@
     >
       <div class="flex items-center justify-between border-b border-slate-800 px-4 py-3.5">
         <div>
-          <div class="text-base font-semibold text-slate-100">Калькулятор ГСМ</div>
+          <div class="text-base font-semibold text-slate-100">Калибровка</div>
           <div class="text-xs text-slate-400">Разделы расчёта</div>
         </div>
         <button
