@@ -77,6 +77,7 @@ pub struct ReceiverCalculationResult {
 
 /// Persisted default densities for quick data entry.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DensityPresets {
     pub fuel_tank_1: f64,
     pub fuel_tank_2: f64,
@@ -140,4 +141,65 @@ pub struct FieldError {
 pub enum DomainError {
     Validation(Vec<FieldError>),
     Storage(String),
+}
+
+/// Persisted editable text fields for a single tank row.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TankDraft {
+    pub level: String,
+    pub density: String,
+}
+
+/// Persisted draft state for the fuel calculation screen.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FuelDraft {
+    pub tank_1: TankDraft,
+    pub tank_2: TankDraft,
+    pub tank_3: TankDraft,
+    pub tank_bottom: TankDraft,
+    pub report_kg: String,
+}
+
+/// Persisted draft state for the oil calculation screen.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct OilDraft {
+    pub left_vac: TankDraft,
+    pub right_vac: TankDraft,
+    pub barrels_kg: String,
+    pub report_kg: String,
+}
+
+/// Persisted draft state for the receiver intake screen.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ReceiverDraft {
+    pub current_level_cm: String,
+    pub incoming_kg: String,
+    pub incoming_density: String,
+}
+
+/// Cached UI workspace state restored across application launches.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WorkspaceDraft {
+    pub active_tab: String,
+    pub fuel: FuelDraft,
+    pub oil: OilDraft,
+    pub receiver: ReceiverDraft,
+    pub initialized: bool,
+}
+
+impl Default for WorkspaceDraft {
+    fn default() -> Self {
+        Self {
+            active_tab: "fuel".to_string(),
+            fuel: FuelDraft::default(),
+            oil: OilDraft::default(),
+            receiver: ReceiverDraft::default(),
+            initialized: false,
+        }
+    }
 }

@@ -3,17 +3,20 @@
 use tauri::State;
 
 use crate::application::calculation_service::CalculationService;
+use crate::application::draft_service::DraftService;
 use crate::application::history_service::HistoryService;
 use crate::application::preset_service::PresetService;
 use crate::domain::models::{
     DensityPresets, FuelCalculationInput, FuelCalculationResult, HistoryEntry, HistoryPayload,
     OilCalculationInput, OilCalculationResult, ReceiverCalculationInput, ReceiverCalculationResult,
+    WorkspaceDraft,
 };
 use crate::transport::dto::CommandErrorDto;
 
 /// Shared application container managed by Tauri state.
 pub struct AppContainer {
     pub calculations: CalculationService,
+    pub drafts: DraftService,
     pub history: HistoryService,
     pub presets: PresetService,
 }
@@ -82,4 +85,19 @@ pub fn save_presets(
     state: State<'_, AppContainer>,
 ) -> Result<(), CommandErrorDto> {
     state.presets.save(&presets).map_err(Into::into)
+}
+
+/// Loads cached workspace draft state.
+#[tauri::command]
+pub fn load_draft(state: State<'_, AppContainer>) -> Result<WorkspaceDraft, CommandErrorDto> {
+    state.drafts.load().map_err(Into::into)
+}
+
+/// Persists cached workspace draft state.
+#[tauri::command]
+pub fn save_draft(
+    draft: WorkspaceDraft,
+    state: State<'_, AppContainer>,
+) -> Result<(), CommandErrorDto> {
+    state.drafts.save(&draft).map_err(Into::into)
 }

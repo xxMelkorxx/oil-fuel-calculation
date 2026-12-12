@@ -10,6 +10,7 @@ import type {
   OilCalculationResult,
   ReceiverCalculationInput,
   ReceiverCalculationResult,
+  WorkspaceDraft,
 } from "../models/calculator";
 
 /** Tauri IPC implementation of the CalculatorClient interface. */
@@ -52,5 +53,15 @@ export class TauriCalculatorClient implements CalculatorClient {
   /** Persists density presets via Tauri command. */
   savePresets(presets: DensityPresets): Promise<void> {
     return invoke<void>("save_presets", { presets });
+  }
+
+  /** Loads cached workspace draft via Tauri command. */
+  loadDraft(): Promise<WorkspaceDraft> {
+    return invoke<WorkspaceDraft>("load_draft");
+  }
+
+  /** Persists cached workspace draft via Tauri command. */
+  saveDraft(draft: WorkspaceDraft): Promise<void> {
+    return invoke<void>("save_draft", { draft });
   }
 }

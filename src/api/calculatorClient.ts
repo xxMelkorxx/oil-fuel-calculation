@@ -8,6 +8,7 @@ import type {
   OilCalculationResult,
   ReceiverCalculationInput,
   ReceiverCalculationResult,
+  WorkspaceDraft,
 } from "../models/calculator";
 
 /** Abstract IPC client contract for calculator computations and local persistence. */
@@ -35,4 +36,10 @@ export interface CalculatorClient {
 
   /** Saves updated default density presets. */
   savePresets(presets: DensityPresets): Promise<void>;
+
+  /** Loads cached workspace draft state. */
+  loadDraft(): Promise<WorkspaceDraft>;
+
+  /** Persists cached workspace draft state. */
+  saveDraft(draft: WorkspaceDraft): Promise<void>;
 }

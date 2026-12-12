@@ -10,6 +10,7 @@ import type {
   OilCalculationResult,
   ReceiverCalculationInput,
   ReceiverCalculationResult,
+  WorkspaceDraft,
 } from "../models/calculator";
 import { parseNumericText, parseOptionalNumericText } from "../utils/numberFormat";
 
@@ -88,34 +89,49 @@ export class CalculatorAppState {
 
   private readonly client: CalculatorClient;
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
+  private draftTimer: ReturnType<typeof setTimeout> | null = null;
 
   /** Creates a reactive state instance backed by the provided IPC client. */
   constructor(client: CalculatorClient) {
     this.client = client;
   }
 
-  /** Loads persisted presets and calculation history on application startup. */
+  /** Loads persisted presets, cached draft, and calculation history on startup. */
   async initialize(): Promise<void> {
     try {
-      const [loadedPresets, loadedHistory] = await Promise.all([
+      const [loadedPresets, loadedHistory, loadedDraft] = await Promise.all([
         this.client.loadPresets(),
         this.client.listHistory(),
+        this.client.loadDraft(),
       ]);
       this.presets = loadedPresets;
       this.history = loadedHistory;
-      this.applyPresetsToForms(loadedPresets);
+      if (loadedDraft.initialized) {
+        this.applyDraft(loadedDraft);
+      } else {
+        this.applyPresetsToForms(loadedPresets);
+      }
     } catch {
       this.showToast("Режим предпросмотра без Tauri");
     }
     await Promise.all([
-      this.recalculateFuel(),
-      this.recalculateOil(),
-      this.recalculateReceiver(),
+      this.recalculateFuel(false),
+      this.recalculateOil(false),
+      this.recalculateReceiver(false),
     ]);
   }
 
+  /** Switches the active navigation tab and persists the cached draft. */
+  setActiveTab(tab: AppTab): void {
+    this.activeTab = tab;
+    this.scheduleDraftSave();
+  }
+
   /** Recomputes fuel results from the current form values. */
-  async recalculateFuel(): Promise<void> {
+  async recalculateFuel(persist = true): Promise<void> {
+    if (persist) {
+      this.scheduleDraftSave();
+    }
     const parsed = this.parseFuelForm();
     if ("errors" in parsed) {
       this.fuelErrors = parsed.errors;
@@ -134,7 +150,10 @@ export class CalculatorAppState {
   }
 
   /** Recomputes oil results from the current form values. */
-  async recalculateOil(): Promise<void> {
+  async recalculateOil(persist = true): Promise<void> {
+    if (persist) {
+      this.scheduleDraftSave();
+    }
     const parsed = this.parseOilForm();
     if ("errors" in parsed) {
       this.oilErrors = parsed.errors;
@@ -153,7 +172,10 @@ export class CalculatorAppState {
   }
 
   /** Recomputes receiver intake results from the current form values. */
-  async recalculateReceiver(): Promise<void> {
+  async recalculateReceiver(persist = true): Promise<void> {
+    if (persist) {
+      this.scheduleDraftSave();
+    }
     const parsed = this.parseReceiverForm();
     if ("errors" in parsed) {
       this.receiverErrors = parsed.errors;
@@ -308,6 +330,68 @@ export class CalculatorAppState {
       incoming_density: String(this.presets.receiver_density),
     };
     await this.recalculateReceiver();
+  }
+
+  private applyDraft(draft: WorkspaceDraft): void {
+    const allowed: AppTab[] = ["fuel", "oil", "receiver", "history"];
+    this.activeTab = allowed.includes(draft.active_tab) ? draft.active_tab : "fuel";
+    this.fuelForm = {
+      tank_1: { ...draft.fuel.tank_1 },
+      tank_2: { ...draft.fuel.tank_2 },
+      tank_3: { ...draft.fuel.tank_3 },
+      tank_bottom: { ...draft.fuel.tank_bottom },
+      report_kg: draft.fuel.report_kg,
+    };
+    this.oilForm = {
+      left_vac: { ...draft.oil.left_vac },
+      right_vac: { ...draft.oil.right_vac },
+      barrels_kg: draft.oil.barrels_kg,
+      report_kg: draft.oil.report_kg,
+    };
+    this.receiverForm = {
+      current_level_cm: draft.receiver.current_level_cm,
+      incoming_kg: draft.receiver.incoming_kg,
+      incoming_density: draft.receiver.incoming_density,
+    };
+  }
+
+  private scheduleDraftSave(): void {
+    if (this.draftTimer) {
+      clearTimeout(this.draftTimer);
+    }
+    this.draftTimer = setTimeout(() => {
+      void this.persistDraftNow();
+    }, 150);
+  }
+
+  private async persistDraftNow(): Promise<void> {
+    const draft: WorkspaceDraft = {
+      active_tab: this.activeTab,
+      fuel: {
+        tank_1: { ...this.fuelForm.tank_1 },
+        tank_2: { ...this.fuelForm.tank_2 },
+        tank_3: { ...this.fuelForm.tank_3 },
+        tank_bottom: { ...this.fuelForm.tank_bottom },
+        report_kg: this.fuelForm.report_kg,
+      },
+      oil: {
+        left_vac: { ...this.oilForm.left_vac },
+        right_vac: { ...this.oilForm.right_vac },
+        barrels_kg: this.oilForm.barrels_kg,
+        report_kg: this.oilForm.report_kg,
+      },
+      receiver: {
+        current_level_cm: this.receiverForm.current_level_cm,
+        incoming_kg: this.receiverForm.incoming_kg,
+        incoming_density: this.receiverForm.incoming_density,
+      },
+      initialized: true,
+    };
+    try {
+      await this.client.saveDraft(draft);
+    } catch {
+      return;
+    }
   }
 
   private applyPresetsToForms(presets: DensityPresets): void {

@@ -84,7 +84,7 @@
     activeTab={appState.activeTab}
     historyCount={appState.history.length}
     onSelect={(tab) => {
-      appState.activeTab = tab;
+      appState.setActiveTab(tab);
     }}
     onClose={() => {
       drawerOpen = false;

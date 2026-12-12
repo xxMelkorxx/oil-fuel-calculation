@@ -4,11 +4,12 @@ use std::fs;
 use std::path::PathBuf;
 use std::sync::Mutex;
 
-use crate::domain::models::{DensityPresets, DomainError, HistoryEntry};
-use crate::domain::ports::{HistoryRepository, PresetRepository};
+use crate::domain::models::{DensityPresets, DomainError, HistoryEntry, WorkspaceDraft};
+use crate::domain::ports::{DraftRepository, HistoryRepository, PresetRepository};
 
 const HISTORY_FILE: &str = "history.json";
 const PRESETS_FILE: &str = "presets.json";
+const DRAFT_FILE: &str = "draft.json";
 
 /// Thread-safe JSON file storage rooted in the application data directory.
 pub struct JsonFileStorage {
@@ -110,6 +111,24 @@ impl PresetRepository for JsonFileStorage {
     }
 }
 
+impl DraftRepository for JsonFileStorage {
+    fn load_draft(&self) -> Result<WorkspaceDraft, DomainError> {
+        let _guard = self
+            .lock
+            .lock()
+            .map_err(|e| DomainError::Storage(e.to_string()))?;
+        self.read_json(DRAFT_FILE)
+    }
+
+    fn save_draft(&self, draft: &WorkspaceDraft) -> Result<(), DomainError> {
+        let _guard = self
+            .lock
+            .lock()
+            .map_err(|e| DomainError::Storage(e.to_string()))?;
+        self.write_json(DRAFT_FILE, draft)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -158,5 +177,22 @@ mod tests {
         custom.fuel_tank_2 = 0.84;
         storage.save_presets(&custom).unwrap();
         assert_eq!(storage.load_presets().unwrap().fuel_tank_2, 0.84);
+    }
+
+    #[test]
+    fn persists_and_restores_workspace_draft() {
+        let dir = tempfile::tempdir().unwrap();
+        let storage = JsonFileStorage::new(dir.path().to_path_buf());
+
+        assert!(!storage.load_draft().unwrap().initialized);
+
+        let mut draft = WorkspaceDraft::default();
+        draft.active_tab = "oil".to_string();
+        draft.oil.right_vac.level = "122".to_string();
+        draft.initialized = true;
+        storage.save_draft(&draft).unwrap();
+
+        let loaded = storage.load_draft().unwrap();
+        assert_eq!(loaded, draft);
     }
 }

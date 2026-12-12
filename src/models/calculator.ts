@@ -114,3 +114,42 @@ export interface CommandErrorDto {
 
 /** Active navigation tab identifier. */
 export type AppTab = "fuel" | "oil" | "receiver" | "history";
+
+/** Persisted editable string fields for a single tank row. */
+export interface TankDraft {
+  level: string;
+  density: string;
+}
+
+/** Persisted draft state for the fuel screen. */
+export interface FuelDraft {
+  tank_1: TankDraft;
+  tank_2: TankDraft;
+  tank_3: TankDraft;
+  tank_bottom: TankDraft;
+  report_kg: string;
+}
+
+/** Persisted draft state for the oil screen. */
+export interface OilDraft {
+  left_vac: TankDraft;
+  right_vac: TankDraft;
+  barrels_kg: string;
+  report_kg: string;
+}
+
+/** Persisted draft state for the receiver screen. */
+export interface ReceiverDraft {
+  current_level_cm: string;
+  incoming_kg: string;
+  incoming_density: string;
+}
+
+/** Cached workspace draft restored across app launches. */
+export interface WorkspaceDraft {
+  active_tab: AppTab;
+  fuel: FuelDraft;
+  oil: OilDraft;
+  receiver: ReceiverDraft;
+  initialized: boolean;
+}

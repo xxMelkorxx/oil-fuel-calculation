@@ -1,6 +1,6 @@
 //! Abstract ports defining domain boundaries for calibration lookup and persistence.
 
-use crate::domain::models::{DensityPresets, DomainError, HistoryEntry};
+use crate::domain::models::{DensityPresets, DomainError, HistoryEntry, WorkspaceDraft};
 
 /// Abstraction over fuel and oil calibration lookup tables.
 pub trait CalibrationProvider: Send + Sync {
@@ -42,4 +42,13 @@ pub trait PresetRepository: Send + Sync {
 
     /// Persists density presets.
     fn save_presets(&self, presets: &DensityPresets) -> Result<(), DomainError>;
+}
+
+/// Abstraction over local cached workspace draft persistence.
+pub trait DraftRepository: Send + Sync {
+    /// Loads cached workspace draft or returns defaults if none exist.
+    fn load_draft(&self) -> Result<WorkspaceDraft, DomainError>;
+
+    /// Persists the current workspace draft.
+    fn save_draft(&self, draft: &WorkspaceDraft) -> Result<(), DomainError>;
 }
