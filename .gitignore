@@ -1,5 +1,8 @@
 node_modules/
 dist/
+dist-apk/
 src-tauri/target/
 src-tauri/gen/
+.idea/
+docs/.~lock.*
 .DS_Store
