@@ -57,24 +57,24 @@
           </span>
         </div>
 
-        <div class="mt-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm tabular-nums">
+        <div class="mt-2.5 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-base tabular-nums">
           {#if entry.payload.kind === "fuel" || entry.payload.kind === "oil"}
-            <span class="text-slate-300">
+            <span class="text-emerald-400">
               Объём: <strong>{formatInteger(entry.payload.result.total_volume_l)} л</strong>
             </span>
-            <span class="text-sky-400">
-              Масса: <strong>{formatInteger(entry.payload.result.total_mass_kg)} кг</strong>
+            <span class="text-rose-400">
+              Вес: <strong>{formatInteger(entry.payload.result.total_mass_kg)} кг</strong>
             </span>
             {#if entry.payload.result.diff_kg !== null}
-              <span class="text-slate-400">
+              <span class="text-sm text-slate-400">
                 Разница: <strong>{formatSignedInteger(entry.payload.result.diff_kg)} кг</strong>
               </span>
             {/if}
           {:else}
-            <span class="text-slate-300">
+            <span class="text-emerald-400">
               Итого: <strong>{formatInteger(entry.payload.result.total_volume_l)} л</strong>
             </span>
-            <span class="text-emerald-400">
+            <span class="text-sky-400">
               Взлив: <strong>{formatDecimal(entry.payload.result.result_level_cm, 1)} см</strong>
             </span>
           {/if}

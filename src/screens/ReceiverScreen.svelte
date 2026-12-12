@@ -13,12 +13,12 @@
 <div class="flex flex-col gap-3">
   <section class="rounded-2xl border border-slate-800/90 bg-slate-900/90 p-3.5 shadow-sm">
     <div class="mb-2.5 flex items-baseline justify-between">
-      <h2 class="text-sm font-semibold text-slate-100">Груз в наличии</h2>
-      <span class="text-xs tabular-nums text-slate-400">
+      <h2 class="text-base font-semibold text-slate-100">Груз в наличии</h2>
+      <span class="text-sm tabular-nums text-slate-400">
         Объём:
-        <strong class="font-semibold text-slate-200">
+        <strong class="text-base font-bold text-emerald-400">
           {appState.receiverResult ? formatDecimal(appState.receiverResult.current_volume_l, 1) : "—"}
-        </strong> л
+        </strong> <span class="text-emerald-400/75">л</span>
       </span>
     </div>
     <NumericInput
@@ -35,14 +35,14 @@
 
   <section class="rounded-2xl border border-slate-800/90 bg-slate-900/90 p-3.5 shadow-sm">
     <div class="mb-2.5 flex items-baseline justify-between">
-      <h2 class="text-sm font-semibold text-slate-100">Принимаемый груз</h2>
-      <span class="text-xs tabular-nums text-slate-400">
+      <h2 class="text-base font-semibold text-slate-100">Принимаемый груз</h2>
+      <span class="text-sm tabular-nums text-slate-400">
         Объём:
-        <strong class="font-semibold text-sky-400">
+        <strong class="text-base font-bold text-emerald-400">
           {appState.receiverResult
             ? formatDecimal(appState.receiverResult.incoming_volume_l, 1)
             : "—"}
-        </strong> л
+        </strong> <span class="text-emerald-400/75">л</span>
       </span>
     </div>
     <div class="grid grid-cols-2 gap-2.5">
@@ -73,16 +73,16 @@
     <div class="grid grid-cols-2 gap-3">
       <div>
         <div class="text-xs font-medium text-slate-400">Итого объём</div>
-        <div class="mt-1 text-2xl font-bold tabular-nums text-slate-100">
+        <div class="mt-1 text-3xl font-bold tabular-nums text-emerald-400">
           {appState.receiverResult ? formatInteger(appState.receiverResult.total_volume_l) : "—"}
-          <span class="text-sm font-normal text-slate-400">л</span>
+          <span class="text-sm font-medium text-emerald-400/75">л</span>
         </div>
       </div>
       <div>
         <div class="text-xs font-medium text-slate-400">Итого взлив</div>
-        <div class="mt-1 text-2xl font-bold tabular-nums text-sky-400">
+        <div class="mt-1 text-3xl font-bold tabular-nums text-sky-400">
           {appState.receiverResult ? formatDecimal(appState.receiverResult.result_level_cm, 1) : "—"}
-          <span class="text-sm font-normal text-slate-400">см</span>
+          <span class="text-sm font-medium text-sky-400/75">см</span>
         </div>
       </div>
     </div>

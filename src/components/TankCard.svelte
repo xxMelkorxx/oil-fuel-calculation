@@ -30,25 +30,11 @@
 </script>
 
 <section class="rounded-2xl border border-slate-800/90 bg-slate-900/90 p-3.5 shadow-sm">
-  <div class="mb-2.5 flex items-baseline justify-between gap-2">
-    <div class="flex items-baseline gap-2">
-      <h2 class="text-sm font-semibold tracking-wide text-slate-100">{title}</h2>
-      {#if subtitle}
-        <span class="text-xs text-slate-500">{subtitle}</span>
-      {/if}
-    </div>
-    <div class="flex items-center gap-3 text-xs tabular-nums">
-      <span class="text-slate-400">
-        <strong class="font-semibold text-slate-200">
-          {volumeL !== null ? formatDecimal(volumeL, 1) : "—"}
-        </strong> л
-      </span>
-      <span class="text-slate-400">
-        <strong class="font-semibold text-sky-400">
-          {massKg !== null ? formatDecimal(massKg, 1) : "—"}
-        </strong> кг
-      </span>
-    </div>
+  <div class="mb-2.5 flex items-baseline gap-2">
+    <h2 class="text-base font-semibold tracking-wide text-slate-100">{title}</h2>
+    {#if subtitle}
+      <span class="text-xs text-slate-500">{subtitle}</span>
+    {/if}
   </div>
 
   <div class="grid grid-cols-2 gap-2.5">
@@ -66,5 +52,22 @@
       error={densityError}
       onInput={onDensityChange}
     />
+  </div>
+
+  <div class="mt-3 grid grid-cols-2 gap-2.5 rounded-xl bg-slate-950/70 px-3 py-2.5">
+    <div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Объём</div>
+      <div class="mt-0.5 text-lg font-bold tabular-nums text-emerald-400">
+        {volumeL !== null ? formatDecimal(volumeL, 1) : "—"}
+        <span class="text-xs font-medium text-emerald-400/70">л</span>
+      </div>
+    </div>
+    <div>
+      <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Вес</div>
+      <div class="mt-0.5 text-lg font-bold tabular-nums text-rose-400">
+        {massKg !== null ? formatDecimal(massKg, 1) : "—"}
+        <span class="text-xs font-medium text-rose-400/70">кг</span>
+      </div>
+    </div>
   </div>
 </section>

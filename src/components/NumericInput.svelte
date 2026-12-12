@@ -33,7 +33,7 @@
       {placeholder}
       oninput={handleInput}
       onfocus={handleFocus}
-      class="min-h-11 w-full rounded-xl border bg-slate-950/80 px-3 py-2 text-base font-medium tabular-nums text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-2 {error
+      class="min-h-11 w-full rounded-xl border bg-slate-950/80 px-3 py-2 text-lg font-semibold tabular-nums text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-2 {error
         ? 'border-rose-500/80 focus:ring-rose-500/40'
         : 'border-slate-700/80 focus:border-sky-500 focus:ring-sky-500/30'} {unit ? 'pr-10' : ''}"
     />

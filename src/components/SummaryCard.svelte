@@ -42,16 +42,16 @@
   <div class="grid grid-cols-2 gap-3 border-b border-slate-800 pb-3.5">
     <div>
       <div class="text-xs font-medium text-slate-400">Итого объём</div>
-      <div class="mt-0.5 text-2xl font-bold tabular-nums text-slate-100">
+      <div class="mt-0.5 text-3xl font-bold tabular-nums text-emerald-400">
         {totalVolumeL !== null ? formatInteger(totalVolumeL) : "—"}
-        <span class="text-sm font-normal text-slate-400">л</span>
+        <span class="text-sm font-medium text-emerald-400/75">л</span>
       </div>
     </div>
     <div>
-      <div class="text-xs font-medium text-slate-400">Итого кол-во</div>
-      <div class="mt-0.5 text-2xl font-bold tabular-nums text-sky-400">
+      <div class="text-xs font-medium text-slate-400">Итого вес</div>
+      <div class="mt-0.5 text-3xl font-bold tabular-nums text-rose-400">
         {totalMassKg !== null ? formatInteger(totalMassKg) : "—"}
-        <span class="text-sm font-normal text-slate-400">кг</span>
+        <span class="text-sm font-medium text-rose-400/75">кг</span>
       </div>
     </div>
   </div>

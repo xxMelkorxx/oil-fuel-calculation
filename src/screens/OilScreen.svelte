@@ -1,5 +1,4 @@
 <script lang="ts">
-  import NumericInput from "../components/NumericInput.svelte";
   import TankCard from "../components/TankCard.svelte";
   import SummaryCard from "../components/SummaryCard.svelte";
   import type { CalculatorAppState } from "../state/appState.svelte";
@@ -47,20 +46,6 @@
       void appState.recalculateOil();
     }}
   />
-
-  <section class="rounded-2xl border border-slate-800/90 bg-slate-900/90 p-3.5 shadow-sm">
-    <h2 class="mb-2.5 text-sm font-semibold tracking-wide text-slate-100">Бочки</h2>
-    <NumericInput
-      label="Количество"
-      value={appState.oilForm.barrels_kg}
-      unit="кг"
-      error={appState.oilErrors["barrels_kg"]}
-      onInput={(v) => {
-        appState.oilForm.barrels_kg = v;
-        void appState.recalculateOil();
-      }}
-    />
-  </section>
 
   <SummaryCard
     totalVolumeL={appState.oilResult?.total_volume_l ?? null}
